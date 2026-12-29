@@ -22,6 +22,8 @@ SnapmakerU1-Profiles/
 |---|---:|---:|---|---|
 | `0.24mm Fast Multicolor @Snapmaker U1 (0.4 nozzle)` | 0.4 mm | 0.24 mm | `0.24mm Standard @Snapmaker U1 (0.4 nozzle)` | Everyday multicolor prints & figurines — ~2× faster than default with crisp surface detail |
 | `0.28mm Fast Multicolor @Snapmaker U1 (0.4 nozzle)` | 0.4 mm | 0.28 mm | `0.28mm Standard @Snapmaker U1 (0.4 nozzle)` | Fastest multicolor draft / decorative prints |
+| `0.24mm Fast Multicolor Clean @Snapmaker U1 (0.4 nozzle)` | 0.4 mm | 0.24 mm | `0.24mm Standard @Snapmaker U1 (0.4 nozzle)` | Same as above, fewer stray color blobs (see [below](#clean-variants-fewer-color-blobs-still-no-tower)) |
+| `0.28mm Fast Multicolor Clean @Snapmaker U1 (0.4 nozzle)` | 0.4 mm | 0.28 mm | `0.28mm Standard @Snapmaker U1 (0.4 nozzle)` | Same as above, fewer stray color blobs |
 
 ### Filament (`filament/`)
 
@@ -29,7 +31,9 @@ SnapmakerU1-Profiles/
 
 ### Machine (`machine/`)
 
-*(None yet — ready for future machine profiles.)*
+| Profile | Inherits | Adds |
+|---|---|---|
+| `Snapmaker U1 (0.4 nozzle) Brush Wipe` | `Snapmaker U1 (0.4 nozzle)` | Wipes the nozzle on the U1's built-in brush after every tool change (no filament purged) |
 
 ---
 
@@ -37,9 +41,9 @@ SnapmakerU1-Profiles/
 
 Profiling multi-color prints sliced with Snapmaker Orca's default `0.24mm Standard @Snapmaker U1` preset showed that **over 50% of total print time and filament** went into the default oversized prime tower (`54 mm³` per toolchange with ribbed walls on every layer) and **~20%** into dense `35°` tree supports.
 
-Because the **Snapmaker U1** is a 4-nozzle toolchanger with dedicated hotends and docked pre-extrusion / silicone nozzle wiping (`SM_PRINT_PREEXTRUDE_FILAMENT`), these profiles safely optimize multicolor printing without sacrificing structural integrity:
+Because the **Snapmaker U1** is a 4-nozzle toolchanger with dedicated hotends, these profiles safely optimize multicolor printing without sacrificing structural integrity:
 
-- **Prime tower disabled (`enable_prime_tower: 0`):** Relies on the U1's docked pre-extrusion wipe + `inner wall/outer wall/infill` wall order so any tiny startup pressure variation is absorbed inside the hidden inner wall before printing the outer surface. Compact fallback tower settings (`16 mm` width, `8 mm³` volume, `wipe_tower_no_sparse_layers: 1`) are pre-configured if you ever choose to toggle the prime tower back on.
+- **Prime tower disabled (`enable_prime_tower: 0`):** Colors never mix inside a nozzle, so no color purge is needed. The trade-off is ooze: `SM_PRINT_PREEXTRUDE_FILAMENT` purges and wipes each tool only the *first* time it is used in a print, so later changes can leave small blobs. The Clean variants below address this. Compact fallback tower settings (`16 mm` width, `8 mm³` volume, `wipe_tower_no_sparse_layers: 1`) are pre-configured if you ever choose to toggle the prime tower back on.
 - **Slim tree supports (`tree(auto)`, `tree_slim`, build plate only):** Overhang threshold raised to `50°` with `support_filament: 0` (active toolhead on each layer, avoiding unnecessary toolchanges just for supports), `1` support wall, and `220 mm/s` support speed.
 - **Light & strong internals:** `2` walls, `10% gyroid` infill with `infill_combination: 1` (infill every 2 layers), `3` top/bottom shells, and a `4 mm` outer brim for tall/narrow prints.
 - **Fast, safe speeds & standby:** `200 mm/s` outer wall, `280 mm/s` inner wall, `300 mm/s` sparse infill, `12,000 mm/s²` default acceleration (`5,000 mm/s²` outer wall), and `ooze_prevention: 1` with `-40°C` standby (`180°C` for PLA — prevents oozing while reheating quickly).
@@ -54,6 +58,23 @@ Measured directly in Snapmaker Orca (`Snapmaker U1 (0.4 nozzle)` + `Snapmaker PL
 | `0.24mm Standard` (default tree + prime tower) | 3h 10m | 62.1 g | 1.00× |
 | `0.24mm Fast Multicolor @Snapmaker U1 (0.4 nozzle)` | **1h 42m** | **22.6 g** | **1.86×** |
 | `0.28mm Fast Multicolor @Snapmaker U1 (0.4 nozzle)` | **1h 28m** | **22.0 g** | **2.15×** |
+
+---
+
+## Clean Variants: Fewer Color Blobs, Still No Tower
+
+After its first use, a tool goes from the dock straight to the part, unwiped. On a two-dog, 4-color test print (545 tool changes) with `0.24mm Fast Multicolor`, 288 changes started directly on a visible outer wall.
+
+| Change | Where | Effect |
+|---|---|---|
+| `is_infill_first: 1` | Clean process profiles | Ooze lands in infill/gap fill where the region has any: outer-wall starts drop from 288 to 116 |
+| `reduce_crossing_wall: 1` | Clean process profiles | Fewer travels dragging a nozzle across visible walls |
+| `ROUGHLY_CLEAN_NOZZLE` after each change | `Brush Wipe` machine profile | Covers the remaining regions, which are too thin to have an interior |
+
+- **Time:** the process changes add about 2 min to a 1h 42m print. The brush wipe adds roughly 2 s per change (estimated, about 16 min for 545 changes) and is **not** included in the slicer's time estimate.
+- **Possible downside:** infill-first can show faintly through the 2 walls. If it does, use the original process profile with the `Brush Wipe` machine profile.
+- **Why not Orca's "Flush into objects' infill"?** For the U1, Orca only runs it for single-extruder multi-material printers with a prime tower, so it has no effect here.
+- Keep the brush and silicone wiper clean, or they will put color back on the nozzle.
 
 ---
 

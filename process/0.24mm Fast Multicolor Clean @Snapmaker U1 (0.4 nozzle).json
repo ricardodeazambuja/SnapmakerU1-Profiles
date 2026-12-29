@@ -35,6 +35,8 @@
     "reduce_crossing_wall": "1",
     "reduce_infill_retraction": "1",
     "seam_position": "back",
+    "small_perimeter_speed": "25%",
+    "small_perimeter_threshold": "4",
     "sparse_infill_density": "10%",
     "sparse_infill_pattern": "gyroid",
     "sparse_infill_speed": "300",

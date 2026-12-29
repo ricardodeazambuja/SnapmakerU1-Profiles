@@ -63,19 +63,21 @@ Measured directly in Snapmaker Orca (`Snapmaker U1 (0.4 nozzle)` + `Snapmaker PL
 
 ## Clean Variants: Fewer Color Blobs, Still No Tower
 
-After its first use, a tool goes from the dock straight to the part, unwiped. On a two-dog, 4-color test print (545 tool changes) with `0.24mm Fast Multicolor`, 288 changes started directly on a visible outer wall.
+After its first use, a tool goes from the dock straight to the part, unwiped. On a two-dog, 4-color test print sliced at 0.24 mm (365 tool changes; the model itself sets 3 walls and 15% infill), 175 changes started directly on a visible outer wall.
 
 | Change | Where | Effect |
 |---|---|---|
-| `is_infill_first: 1` | Clean process profiles | Ooze lands in infill/gap fill where the region has any: outer-wall starts drop from 288 to 116 |
+| `is_infill_first: 1` | Clean process profiles | Ooze lands in infill/gap fill where the region has any: outer-wall starts drop from 175 to 46 |
 | `reduce_crossing_wall: 1` | Clean process profiles | Fewer travels dragging a nozzle across visible walls |
-| `seam_position: back` | Clean process profiles | Seams go to the rear: on the test print, outer walls starting in the front third drop from 54% to 6%. **Place the model with its front facing the front of the bed** |
+| `seam_position: back` | Clean process profiles | Seams go to the rear: on the test print, outer walls starting in the front third drop from 48% to 6%. **Place the model with its front facing the front of the bed** |
 | `staggered_inner_seams`, `wipe_on_loops`, `wipe_before_external_loop` | Clean process profiles | Hide seam starts and ends inside the wall where there is an inner wall to hide them in |
+| `small_perimeter_threshold: 4`, `small_perimeter_speed: 25%` | Clean process profiles | Wall loops shorter than about 25 mm (eyes, lines, small color patches) print at 50 mm/s instead of up to 200; costs under 1 min on the test print |
 | `ROUGHLY_CLEAN_NOZZLE` after each change | `Brush Wipe` machine profile | Covers the remaining regions, which are too thin to have an interior |
 
-- **Time:** the process changes add about 2 min to a 1h 42m print. The brush wipe adds roughly 2 s per change (estimated, about 16 min for 545 changes) and is **not** included in the slicer's time estimate.
+- **Time:** the process changes add about 2 min to a 1h 15m print. The brush wipe adds roughly 2 s per change (estimated, about 11 min for 365 changes) and is **not** included in the slicer's time estimate.
 - **Possible downside:** infill-first can show faintly through the 2 walls. If it does, use the original process profile with the `Brush Wipe` machine profile.
 - **Why not Orca's "Flush into objects' infill"?** For the U1, Orca only runs it for single-extruder multi-material printers with a prime tower, so it has no effect here.
+- **Check for object overrides:** settings saved on an object in a `.3mf` (layer height, walls, infill) beat the profile. Right-click the object to clear them if a print is slower than expected.
 - Keep the brush and silicone wiper clean, or they will put color back on the nozzle.
 
 ---

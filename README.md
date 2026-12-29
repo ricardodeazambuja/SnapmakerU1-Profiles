@@ -69,6 +69,8 @@ After its first use, a tool goes from the dock straight to the part, unwiped. On
 |---|---|---|
 | `is_infill_first: 1` | Clean process profiles | Ooze lands in infill/gap fill where the region has any: outer-wall starts drop from 288 to 116 |
 | `reduce_crossing_wall: 1` | Clean process profiles | Fewer travels dragging a nozzle across visible walls |
+| `seam_position: back` | Clean process profiles | Seams go to the rear: on the test print, outer walls starting in the front third drop from 54% to 6%. **Place the model with its front facing the front of the bed** |
+| `staggered_inner_seams`, `wipe_on_loops`, `wipe_before_external_loop` | Clean process profiles | Hide seam starts and ends inside the wall where there is an inner wall to hide them in |
 | `ROUGHLY_CLEAN_NOZZLE` after each change | `Brush Wipe` machine profile | Covers the remaining regions, which are too thin to have an interior |
 
 - **Time:** the process changes add about 2 min to a 1h 42m print. The brush wipe adds roughly 2 s per change (estimated, about 16 min for 545 changes) and is **not** included in the slicer's time estimate.

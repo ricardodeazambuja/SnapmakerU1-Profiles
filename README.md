@@ -82,6 +82,16 @@ After its first use, a tool goes from the dock straight to the part, unwiped. On
 
 ---
 
+## Mainline OrcaSlicer (one slicer for several printers)
+
+`mainline/` holds the two Clean process profiles and the Brush Wipe machine profile ported to mainline [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) 2.5.x, whose built-in U1 presets have different names and formats. The files are not interchangeable with the Snapmaker Orca ones. Tested by slicing only.
+
+```bash
+./install.sh --mainline   # copies into ~/.config/OrcaSlicer/user/default/
+```
+
+---
+
 ## Installation
 
 ### Option 1: Install Script (Linux)

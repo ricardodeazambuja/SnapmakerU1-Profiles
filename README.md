@@ -84,7 +84,14 @@ After its first use, a tool goes from the dock straight to the part, unwiped. On
 
 ## Mainline OrcaSlicer (one slicer for several printers)
 
-`mainline/` holds the two Clean process profiles and the Brush Wipe machine profile ported to mainline [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) 2.5.x, whose built-in U1 presets have different names and formats. The files are not interchangeable with the Snapmaker Orca ones. Tested by slicing only.
+`mainline/` holds the two Clean process profiles, the Brush Wipe machine profile and three filament profiles ported to mainline [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) 2.5.x, whose built-in U1 presets have different names and formats. The files are not interchangeable with the Snapmaker Orca ones. Tested by slicing only.
+
+Where mainline's built-in U1 presets differ from Snapmaker Orca's, these profiles use Snapmaker's values:
+
+- **Brush Wipe (machine):** Snapmaker's start G-code (two nozzle cleaning passes, its cleaning temperatures, full 11x11 bed mesh), plus its October 2026 fix for "print by object": the lift before a tool change goes to an absolute height, while mainline 2.5.5 adds that height to the current one.
+- **Generic PLA / PETG / TPU (Snapmaker values) (filament):** bed temperature, cooling, flow and retraction as in Snapmaker Orca. For the 0.4 nozzle. `Snapmaker PLA SnapSpeed` already matches in mainline, so it needs no copy.
+
+Not carried over: the `Graphic Effect Plate`, which mainline does not know. Select the build plate that is really on the printer, because it sets the bed temperature.
 
 ```bash
 ./install.sh --mainline   # copies into ~/.config/OrcaSlicer/user/default/

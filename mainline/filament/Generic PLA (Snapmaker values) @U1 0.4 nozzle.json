@@ -1,0 +1,39 @@
+{
+    "filament_adhesiveness_category": [
+        "100"
+    ],
+    "filament_multitool_ramming_volume": [
+        "0.5"
+    ],
+    "filament_settings_id": [
+        "Generic PLA (Snapmaker values) @U1 0.4 nozzle"
+    ],
+    "from": "User",
+    "hot_plate_temp": [
+        "65"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "65"
+    ],
+    "inherits": "Generic PLA @U1 0.4 nozzle",
+    "name": "Generic PLA (Snapmaker values) @U1 0.4 nozzle",
+    "slow_down_layer_time": [
+        "8"
+    ],
+    "slow_down_min_speed": [
+        "20"
+    ],
+    "supertack_plate_temp": [
+        "35"
+    ],
+    "supertack_plate_temp_initial_layer": [
+        "35"
+    ],
+    "textured_plate_temp": [
+        "65"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "65"
+    ],
+    "version": "2.5.5.0"
+}

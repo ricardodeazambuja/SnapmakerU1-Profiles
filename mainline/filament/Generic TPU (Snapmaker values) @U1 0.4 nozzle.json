@@ -1,0 +1,38 @@
+{
+    "fan_max_speed": [
+        "100",
+        "100"
+    ],
+    "fan_min_speed": [
+        "100",
+        "100"
+    ],
+    "filament_adhesiveness_category": [
+        "600"
+    ],
+    "filament_deretraction_speed": [
+        "20"
+    ],
+    "filament_multitool_ramming": [
+        "1"
+    ],
+    "filament_retraction_length": [
+        "1.5"
+    ],
+    "filament_retraction_speed": [
+        "20"
+    ],
+    "filament_settings_id": [
+        "Generic TPU (Snapmaker values) @U1 0.4 nozzle"
+    ],
+    "from": "User",
+    "inherits": "Generic TPU @U1 0.4 nozzle",
+    "name": "Generic TPU (Snapmaker values) @U1 0.4 nozzle",
+    "supertack_plate_temp": [
+        "35"
+    ],
+    "supertack_plate_temp_initial_layer": [
+        "35"
+    ],
+    "version": "2.5.5.0"
+}
